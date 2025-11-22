@@ -1,0 +1,463 @@
+
+
+Microchip MPLAB XC8 Assembler V3.10 build 20250813170317 
+                                                                                               Fri Nov 21 20:21:47 2025
+
+Microchip MPLAB XC8 C Compiler v3.10 (Free license) build 20250813170317 Og1 
+     1                           	processor	16F877A
+     2                           	pagewidth 120
+     3                           	opt	flic
+     4                           	psect	cinit,global,class=CODE,space=0,merge=1,delta=2
+     5                           	psect	cstackCOMMON,global,class=COMMON,space=1,delta=1,noexec
+     6                           	psect	maintext,global,class=CODE,space=0,split=1,delta=2
+     7                           	dabs	1,0x7E,2
+     8     0000                     
+     9                           ; Generated 12/10/2023 GMT
+    10                           ; 
+    11                           ; Copyright © 2023, Microchip Technology Inc. and its subsidiaries ("Microchip")
+    12                           ; All rights reserved.
+    13                           ; 
+    14                           ; This software is developed by Microchip Technology Inc. and its subsidiaries ("Microch
+      +                          ip").
+    15                           ; 
+    16                           ; Redistribution and use in source and binary forms, with or without modification, are
+    17                           ; permitted provided that the following conditions are met:
+    18                           ; 
+    19                           ;     1. Redistributions of source code must retain the above copyright notice, this lis
+      +                          t of
+    20                           ;        conditions and the following disclaimer.
+    21                           ; 
+    22                           ;     2. Redistributions in binary form must reproduce the above copyright notice, this 
+      +                          list
+    23                           ;        of conditions and the following disclaimer in the documentation and/or other
+    24                           ;        materials provided with the distribution. Publication is not required when
+    25                           ;        this file is used in an embedded application.
+    26                           ; 
+    27                           ;     3. Microchip's name may not be used to endorse or promote products derived from th
+      +                          is
+    28                           ;        software without specific prior written permission.
+    29                           ; 
+    30                           ; THIS SOFTWARE IS PROVIDED BY MICROCHIP "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+    31                           ; INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS F
+      +                          OR
+    32                           ; PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL MICROCHIP BE LIABLE FOR ANY DIRECT, INDIREC
+      +                          T,
+    33                           ; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO
+    34                           ; PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA OR PROFITS; OR BUSINESS
+    35                           ; INTERRUPTION) HOWSOEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, ST
+      +                          RICT
+    36                           ; LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE U
+      +                          SE OF
+    37                           ; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    38                           ; 
+    39                           ; 
+    40                           ; Code-generator required, PIC16F877A Definitions
+    41                           ; 
+    42                           ; SFR Addresses
+    43     0004                     fsr             equ	4
+    44     0004                     fsr0            equ	4
+    45     0000                     indf            equ	0
+    46     0000                     indf0           equ	0
+    47     0002                     pc              equ	2
+    48     0002                     pcl             equ	2
+    49     000A                     pclath          equ	10
+    50     0003                     status          equ	3
+    51     0000                     INDF            equ	0	;# 
+    52     0001                     TMR0            equ	1	;# 
+    53     0002                     PCL             equ	2	;# 
+    54     0003                     STATUS          equ	3	;# 
+    55     0004                     FSR             equ	4	;# 
+    56     0005                     PORTA           equ	5	;# 
+    57     0006                     PORTB           equ	6	;# 
+    58     0007                     PORTC           equ	7	;# 
+    59     0008                     PORTD           equ	8	;# 
+    60     0009                     PORTE           equ	9	;# 
+    61     000A                     PCLATH          equ	10	;# 
+    62     000B                     INTCON          equ	11	;# 
+    63     000C                     PIR1            equ	12	;# 
+    64     000D                     PIR2            equ	13	;# 
+    65     000E                     TMR1            equ	14	;# 
+    66     000E                     TMR1L           equ	14	;# 
+    67     000F                     TMR1H           equ	15	;# 
+    68     0010                     T1CON           equ	16	;# 
+    69     0011                     TMR2            equ	17	;# 
+    70     0012                     T2CON           equ	18	;# 
+    71     0013                     SSPBUF          equ	19	;# 
+    72     0014                     SSPCON          equ	20	;# 
+    73     0015                     CCPR1           equ	21	;# 
+    74     0015                     CCPR1L          equ	21	;# 
+    75     0016                     CCPR1H          equ	22	;# 
+    76     0017                     CCP1CON         equ	23	;# 
+    77     0018                     RCSTA           equ	24	;# 
+    78     0019                     TXREG           equ	25	;# 
+    79     001A                     RCREG           equ	26	;# 
+    80     001B                     CCPR2           equ	27	;# 
+    81     001B                     CCPR2L          equ	27	;# 
+    82     001C                     CCPR2H          equ	28	;# 
+    83     001D                     CCP2CON         equ	29	;# 
+    84     001E                     ADRESH          equ	30	;# 
+    85     001F                     ADCON0          equ	31	;# 
+    86     0081                     OPTION_REG      equ	129	;# 
+    87     0085                     TRISA           equ	133	;# 
+    88     0086                     TRISB           equ	134	;# 
+    89     0087                     TRISC           equ	135	;# 
+    90     0088                     TRISD           equ	136	;# 
+    91     0089                     TRISE           equ	137	;# 
+    92     008C                     PIE1            equ	140	;# 
+    93     008D                     PIE2            equ	141	;# 
+    94     008E                     PCON            equ	142	;# 
+    95     0091                     SSPCON2         equ	145	;# 
+    96     0092                     PR2             equ	146	;# 
+    97     0093                     SSPADD          equ	147	;# 
+    98     0094                     SSPSTAT         equ	148	;# 
+    99     0098                     TXSTA           equ	152	;# 
+   100     0099                     SPBRG           equ	153	;# 
+   101     009C                     CMCON           equ	156	;# 
+   102     009D                     CVRCON          equ	157	;# 
+   103     009E                     ADRESL          equ	158	;# 
+   104     009F                     ADCON1          equ	159	;# 
+   105     010C                     EEDATA          equ	268	;# 
+   106     010D                     EEADR           equ	269	;# 
+   107     010E                     EEDATH          equ	270	;# 
+   108     010F                     EEADRH          equ	271	;# 
+   109     018C                     EECON1          equ	396	;# 
+   110     018D                     EECON2          equ	397	;# 
+   111     0000                     INDF            equ	0	;# 
+   112     0001                     TMR0            equ	1	;# 
+   113     0002                     PCL             equ	2	;# 
+   114     0003                     STATUS          equ	3	;# 
+   115     0004                     FSR             equ	4	;# 
+   116     0005                     PORTA           equ	5	;# 
+   117     0006                     PORTB           equ	6	;# 
+   118     0007                     PORTC           equ	7	;# 
+   119     0008                     PORTD           equ	8	;# 
+   120     0009                     PORTE           equ	9	;# 
+   121     000A                     PCLATH          equ	10	;# 
+   122     000B                     INTCON          equ	11	;# 
+   123     000C                     PIR1            equ	12	;# 
+   124     000D                     PIR2            equ	13	;# 
+   125     000E                     TMR1            equ	14	;# 
+   126     000E                     TMR1L           equ	14	;# 
+   127     000F                     TMR1H           equ	15	;# 
+   128     0010                     T1CON           equ	16	;# 
+   129     0011                     TMR2            equ	17	;# 
+   130     0012                     T2CON           equ	18	;# 
+   131     0013                     SSPBUF          equ	19	;# 
+   132     0014                     SSPCON          equ	20	;# 
+   133     0015                     CCPR1           equ	21	;# 
+   134     0015                     CCPR1L          equ	21	;# 
+   135     0016                     CCPR1H          equ	22	;# 
+   136     0017                     CCP1CON         equ	23	;# 
+   137     0018                     RCSTA           equ	24	;# 
+   138     0019                     TXREG           equ	25	;# 
+   139     001A                     RCREG           equ	26	;# 
+   140     001B                     CCPR2           equ	27	;# 
+   141     001B                     CCPR2L          equ	27	;# 
+   142     001C                     CCPR2H          equ	28	;# 
+   143     001D                     CCP2CON         equ	29	;# 
+   144     001E                     ADRESH          equ	30	;# 
+   145     001F                     ADCON0          equ	31	;# 
+   146     0081                     OPTION_REG      equ	129	;# 
+   147     0085                     TRISA           equ	133	;# 
+   148     0086                     TRISB           equ	134	;# 
+   149     0087                     TRISC           equ	135	;# 
+   150     0088                     TRISD           equ	136	;# 
+   151     0089                     TRISE           equ	137	;# 
+   152     008C                     PIE1            equ	140	;# 
+   153     008D                     PIE2            equ	141	;# 
+   154     008E                     PCON            equ	142	;# 
+   155     0091                     SSPCON2         equ	145	;# 
+   156     0092                     PR2             equ	146	;# 
+   157     0093                     SSPADD          equ	147	;# 
+   158     0094                     SSPSTAT         equ	148	;# 
+   159     0098                     TXSTA           equ	152	;# 
+   160     0099                     SPBRG           equ	153	;# 
+   161     009C                     CMCON           equ	156	;# 
+   162     009D                     CVRCON          equ	157	;# 
+   163     009E                     ADRESL          equ	158	;# 
+   164     009F                     ADCON1          equ	159	;# 
+   165     010C                     EEDATA          equ	268	;# 
+   166     010D                     EEADR           equ	269	;# 
+   167     010E                     EEDATH          equ	270	;# 
+   168     010F                     EEADRH          equ	271	;# 
+   169     018C                     EECON1          equ	396	;# 
+   170     018D                     EECON2          equ	397	;# 
+   171     0031                     _RB1            set	49
+   172     0030                     _RB0            set	48
+   173     0431                     _TRISB1         set	1073
+   174     0430                     _TRISB0         set	1072
+   175                           
+   176                           	psect	cinit
+   177     07FC                     start_initialization:	
+   178                           ; #config settings
+   179                           
+   180     07FC                     __initialization:
+   181     07FC                     end_of_initialization:	
+   182                           ;End of C runtime variable initialization code
+   183                           
+   184     07FC                     __end_of__initialization:
+   185     07FC  0183               	clrf	3
+   186     07FD  120A  118A  2FB8   	ljmp	_main	;jump to C main() function
+   187                           
+   188                           	psect	cstackCOMMON
+   189     0070                     __pcstackCOMMON:
+   190     0070                     ?_main:
+   191     0070                     ??_main:	
+   192                           ; 1 bytes @ 0x0
+   193                           
+   194                           
+   195                           ; 1 bytes @ 0x0
+   196     0070                     	ds	2
+   197     0072                     main@estado_led:
+   198                           
+   199                           ; 2 bytes @ 0x2
+   200     0072                     	ds	2
+   201                           
+   202                           	psect	maintext
+   203     07B8                     __pmaintext:	
+   204 ;;
+   205 ;;Main: autosize = 0, tempsize = 2, incstack = 0, save=0
+   206 ;;
+   207 ;; *************** function _main *****************
+   208 ;; Defined at:
+   209 ;;		line 5 in file "Practica_1.c"
+   210 ;; Parameters:    Size  Location     Type
+   211 ;;		None
+   212 ;; Auto vars:     Size  Location     Type
+   213 ;;  estado_led      2    2[COMMON] int 
+   214 ;; Return value:  Size  Location     Type
+   215 ;;                  1    wreg      void 
+   216 ;; Registers used:
+   217 ;;		wreg, status,2, status,0
+   218 ;; Tracked objects:
+   219 ;;		On entry : B00/0
+   220 ;;		On exit  : 0/0
+   221 ;;		Unchanged: 0/0
+   222 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   223 ;;      Params:         0       0       0       0       0
+   224 ;;      Locals:         2       0       0       0       0
+   225 ;;      Temps:          2       0       0       0       0
+   226 ;;      Totals:         4       0       0       0       0
+   227 ;;Total ram usage:        4 bytes
+   228 ;; This function calls:
+   229 ;;		Nothing
+   230 ;; This function is called by:
+   231 ;;		Startup code after reset
+   232 ;; This function uses a non-reentrant model
+   233 ;;
+   234                           
+   235     07B8                     _main:	
+   236                           ;psect for function _main
+   237                           
+   238     07B8                     l567:	
+   239                           ;incstack = 0
+   240                           ; Regs used in _main: [wreg+status,2+status,0]
+   241                           
+   242                           
+   243                           ;Practica_1.c: 6:     TRISB0 = 1;
+   244     07B8  1683               	bsf	3,5	;RP0=1, select bank1
+   245     07B9  1303               	bcf	3,6	;RP1=0, select bank1
+   246     07BA  1406               	bsf	6,0	;volatile
+   247                           
+   248                           ;Practica_1.c: 7:     TRISB1 = 0;
+   249     07BB  1086               	bcf	6,1	;volatile
+   250     07BC                     l569:
+   251                           
+   252                           ;Practica_1.c: 9:     int estado_led = 0;
+   253     07BC  01F2               	clrf	main@estado_led
+   254     07BD  01F3               	clrf	main@estado_led+1
+   255     07BE                     l571:
+   256                           
+   257                           ;Practica_1.c: 12:         if (RB0 == 0) {
+   258     07BE  1283               	bcf	3,5	;RP0=0, select bank0
+   259     07BF  1303               	bcf	3,6	;RP1=0, select bank0
+   260     07C0  1806               	btfsc	6,0	;volatile
+   261     07C1  2FC3               	goto	u11
+   262     07C2  2FC4               	goto	u10
+   263     07C3                     u11:
+   264     07C3  2FBE               	goto	l571
+   265     07C4                     u10:
+   266     07C4                     l573:
+   267                           
+   268                           ;Practica_1.c: 13:             _delay((unsigned long)((20)*(4000000/4000.0)));
+   269     07C4  301A               	movlw	26
+   270     07C5  00F1               	movwf	??_main+1
+   271     07C6  30F8               	movlw	248
+   272     07C7  00F0               	movwf	??_main
+   273     07C8                     u87:
+   274     07C8  0BF0               	decfsz	??_main,f
+   275     07C9  2FC8               	goto	u87
+   276     07CA  0BF1               	decfsz	??_main+1,f
+   277     07CB  2FC8               	goto	u87
+   278     07CC  0000               	nop
+   279     07CD                     l575:
+   280                           
+   281                           ;Practica_1.c: 15:             if (RB0 == 0) {
+   282     07CD  1283               	bcf	3,5	;RP0=0, select bank0
+   283     07CE  1303               	bcf	3,6	;RP1=0, select bank0
+   284     07CF  1806               	btfsc	6,0	;volatile
+   285     07D0  2FD2               	goto	u21
+   286     07D1  2FD3               	goto	u20
+   287     07D2                     u21:
+   288     07D2  2FBE               	goto	l571
+   289     07D3                     u20:
+   290     07D3                     l577:
+   291                           
+   292                           ;Practica_1.c: 16:                 estado_led = !estado_led;
+   293     07D3  0872               	movf	main@estado_led,w
+   294     07D4  0473               	iorwf	main@estado_led+1,w
+   295     07D5  1903               	btfsc	3,2
+   296     07D6  2FD8               	goto	u31
+   297     07D7  2FDA               	goto	u30
+   298     07D8                     u31:
+   299     07D8  3001               	movlw	1
+   300     07D9  2FDB               	goto	u40
+   301     07DA                     u30:
+   302     07DA  3000               	movlw	0
+   303     07DB                     u40:
+   304     07DB  00F0               	movwf	??_main
+   305     07DC  01F1               	clrf	??_main+1
+   306     07DD  0870               	movf	??_main,w
+   307     07DE  00F2               	movwf	main@estado_led
+   308     07DF  0871               	movf	??_main+1,w
+   309     07E0  00F3               	movwf	main@estado_led+1
+   310     07E1                     l579:
+   311                           
+   312                           ;Practica_1.c: 17:                 RB1 = estado_led;
+   313     07E1  1872               	btfsc	main@estado_led,0
+   314     07E2  2FE4               	goto	u51
+   315     07E3  2FE8               	goto	u50
+   316     07E4                     u51:
+   317     07E4  1283               	bcf	3,5	;RP0=0, select bank0
+   318     07E5  1303               	bcf	3,6	;RP1=0, select bank0
+   319     07E6  1486               	bsf	6,1	;volatile
+   320     07E7  2FEB               	goto	u64
+   321     07E8                     u50:
+   322     07E8  1283               	bcf	3,5	;RP0=0, select bank0
+   323     07E9  1303               	bcf	3,6	;RP1=0, select bank0
+   324     07EA  1086               	bcf	6,1	;volatile
+   325     07EB                     u64:
+   326     07EB                     l18:	
+   327                           ;Practica_1.c: 19:                 while (RB0 == 0);
+   328                           
+   329     07EB  1C06               	btfss	6,0	;volatile
+   330     07EC  2FEE               	goto	u71
+   331     07ED  2FEF               	goto	u70
+   332     07EE                     u71:
+   333     07EE  2FEB               	goto	l18
+   334     07EF                     u70:
+   335     07EF                     l581:
+   336                           
+   337                           ;Practica_1.c: 20:                 _delay((unsigned long)((20)*(4000000/4000.0)));
+   338     07EF  301A               	movlw	26
+   339     07F0  00F1               	movwf	??_main+1
+   340     07F1  30F8               	movlw	248
+   341     07F2  00F0               	movwf	??_main
+   342     07F3                     u97:
+   343     07F3  0BF0               	decfsz	??_main,f
+   344     07F4  2FF3               	goto	u97
+   345     07F5  0BF1               	decfsz	??_main+1,f
+   346     07F6  2FF3               	goto	u97
+   347     07F7  0000               	nop
+   348     07F8  2FBE               	goto	l571
+   349     07F9  120A  118A  2800   	ljmp	start
+   350     07FC                     __end_of_main:
+   351     0002                     ___latbits      equ	2
+   352     007E                     btemp           set	126	;btemp
+   353     007E                     btemp0          set	126
+   354     007F                     btemp1          set	127
+   355     007E                     wtemp0          set	126
+   356     007F                     wtemp0a         set	127
+   357     007F                     ttemp0a         set	127
+   358     0080                     ltemp0a         set	128
+
+Data Sizes:
+    Strings     0
+    Constant    0
+    Data        0
+    BSS         0
+    Persistent  0
+    Stack       0
+
+Auto Spaces:
+    Space          Size  Autos    Used
+    COMMON           14      4       4
+    BANK0            80      0       0
+    BANK1            80      0       0
+    BANK3            96      0       0
+    BANK2            96      0       0
+
+Pointer List with Targets:
+
+    None.
+
+Critical Paths under _main in COMMON
+
+    None.
+
+Critical Paths under _main in BANK0
+
+    None.
+
+Critical Paths under _main in BANK1
+
+    None.
+
+Critical Paths under _main in BANK3
+
+    None.
+
+Critical Paths under _main in BANK2
+
+    None.
+
+Call Graph Tables:
+
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (0) _main                                                 4     4      0      30
+                                              0 COMMON     4     4      0
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 0
+ ---------------------------------------------------------------------------------
+
+ Call Graph Graphs:
+
+ _main (ROOT)
+
+Address spaces:
+Name               Size   Autos  Total    Usage
+BITCOMMON           14      0       0      0.0%
+BITBANK0            80      0       0      0.0%
+BITBANK1            80      0       0      0.0%
+BITBANK3            96      0       0      0.0%
+BITBANK2            96      0       0      0.0%
+COMMON              14      4       4     28.6%
+BANK0               80      0       0      0.0%
+BANK1               80      0       0      0.0%
+BANK3               96      0       0      0.0%
+BANK2               96      0       0      0.0%
+STACK                0      0       0      0.0%
+DATA                 0      0       4      0.0%
+
+
+Microchip Technology PIC Macro Assembler V3.10 build 20250813170317 
+Symbol Table                                                                                   Fri Nov 21 20:21:47 2025
+
+                     l18 07EB                       u10 07C4                       u11 07C3  
+                     u20 07D3                       u21 07D2                       u30 07DA  
+                     u31 07D8                       u40 07DB                       u50 07E8  
+                     u51 07E4                       u70 07EF                       u71 07EE  
+                     u64 07EB                       u87 07C8                       u97 07F3  
+                    l571 07BE                      l581 07EF                      l573 07C4  
+                    l575 07CD                      l567 07B8                      l577 07D3  
+                    l569 07BC                      l579 07E1                      _RB0 0030  
+                    _RB1 0031                     _main 07B8                     btemp 007E  
+                   start 0000                    ?_main 0070                    btemp0 007E  
+                  btemp1 007F                    status 0003                    wtemp0 007E  
+        __initialization 07FC             __end_of_main 07FC                   ??_main 0070  
+                 _TRISB0 0430                   _TRISB1 0431                   ltemp0a 0080  
+                 ttemp0a 007F                   wtemp0a 007F  __end_of__initialization 07FC  
+         __pcstackCOMMON 0070               __pmaintext 07B8           main@estado_led 0072  
+   end_of_initialization 07FC      start_initialization 07FC                ___latbits 0002  
